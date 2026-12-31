@@ -51,16 +51,9 @@ Core purpose, in Debi's words: PortalX LITE is placeholder technology for Tier 1
 
 Possible features: internal Stellar and TON wallets with easy biometric/security code + Telegram username onboarding + stored pass phrase that can be saved at onboarding or later; Stellar WalletConnect and TON Connect/Telegram (Money).
 
-## Open design questions
+## Design possibilities
 
-- Starting opening price method: the other factors beyond mean of 24-hour high/low.
-- User-settings documents (prototype image received 2026-12-30 and folded into Decision 4; default stacking/step-down values to be tuned in live use).
-- Which repos and existing materials to share with Raven; create the PortalX LITE repo.
-- Wallet choice: internal wallets vs WalletConnect/Varial.
-- Sharing scope with Raven (still unchosen; check before each new share).
-- Standing-watch proposal from Raven (unsettled).
-
-## Addenda from IC Mode conversation skim (PortalX LITE and In-Between Experience Optimization, 882 pp., skimmed 2026-12-30)
+### Addenda from IC Mode conversation skim (PortalX LITE and In-Between Experience Optimization, 882 pp., skimmed 2026-12-30)
 
 - Accessibility origin: UI feedback from Incredible (vision-impaired, TalkBack, Empower Africa 2.0 moderator) and Kim; built partly so Incredible could trade easier on Lobstr. Large fonts, ≥44px touch targets.
 - Onboarding directs user through two swaps (originally teaching Lobstr Swap; reconsidered with WalletConnect).
@@ -75,7 +68,7 @@ Possible features: internal Stellar and TON wallets with easy biometric/security
 - History: $55K build quote years ago; Lobstr/UltraStellar declined collaboration; Coinbase bot coded basic method; SDEX version abandoned ~3/4 through.
 - Not in these PDFs: starting opening price method, stacking/step parameters/defaults, break-even/reserve/100 USDC terms, user settings specifics. Starting-price method is documented in the Decisions section.
 
-## Starting price and strategies (Easy Swing Trading on the SDEX with Lobstr)
+### Starting price and strategies (Easy Swing Trading on the SDEX with Lobstr)
 
 - Market selection: reasonable liquidity/volatility, full orderbook, spread 1–15%, volume exceeding amount traded.
 - 24h high/low on 1d chart; median as written: [(24h high) − (24h low)]/2 (verify intended formula — likely low + (high−low)/2). Sell orders generally median→24h high; buy orders median→24h low. After a trade, reference is last trade price/volume.
@@ -84,7 +77,7 @@ Possible features: internal Stellar and TON wallets with easy biometric/security
 - Spot vs swap: swap premium example 2.865517% — wait unless immediacy needed. Reverse order at same price corrects mistakes at negligible fee.
 - Coinbase version used RSI/Bollinger Bands in starting price; thin SDEX orderbooks make indicators impractical (Debi tried). Simple/advanced starting opening price variants exist; starting order = first Cycle in CycleSet.
 
-## Starting price formula and modes (Apps Script "PortalX LITE Forms Logic", read 2026-12-30)
+### Starting price formula and modes (Apps Script "PortalX LITE Forms Logic", read 2026-12-30)
 
 Trend: mean24 = (high24 + low24)/2; threshold = 0.5% of mean24. UP if lastPrice > mean24 + threshold; DOWN if lastPrice < mean24 − threshold; otherwise NEUTRAL.
 
@@ -99,8 +92,18 @@ Next-order price options (v3): Recommended (Settings defaults Sell +3%, Buy −1
 Prototype state: substantial duplication (v3 monolith vs modular files), placeholders (Lobstr/Horizon matching, CycleSet close/new, next/sub-order ID generation, %filled), conflicting sheet/cell mappings, duplicate globals. No actual order placement/signing in Apps Script; WalletConnect connect test + mock offer only. NewMarket Base/Quote logic: stable asset becomes Base; both stable with USDC → USDC Base; otherwise higher-priced asset is Base.
 - Developer tip option: smart contract option for users to offer a percentage of profits as a tip to developers. PortalX LITE is a gift to humanity, not a commercial project.
 
-## Settings modes (handwritten notes, transcribed 2026-12-31)
+### Settings modes (handwritten notes, transcribed 2026-12-31)
 
 Order Notification (for "Pending To Do" list): Default (only filled parent orders); Parent Partials (parent orders incl. partially filled); Simple Stacking (only filled sub-orders when sub-orders exist, otherwise Default; simulates stacking, separate sub-cycles); Complex Stacking (sub-orders incl. partially filled when they exist, otherwise Parent Partials); Simple Advanced (both parents and sub-orders, only if filled); Complex Advanced (both, filled and partially filled). Margin notes: do not offer Advanced Options as default unless user chooses; offer Advanced Options for Simple/Complex Advanced.
 
 Order Handling (for "Log Orders" algorithm): Default — full assets received + recommended next price from previous original price (= effective price); Advanced Options still available. Parent Partials — first portion starts next order using Effective Price for recommended next price, Advanced Options allowed; subsequent partials only update assets, no price change, preventing sub-order creation. Simple Stacking — partial next order at one price plus additional order(s) at different profit percents than default, restricted to +/- 0.5, 1, 2, or 3% only; market trend not used; creates sub-orders managed as stacked sub-cycles; return to simpler by changing to Default/Parent Partials. Complex Stacking — like Simple Stacking with partial handling, next prices restricted to certain profit percents of previous sub-order price. Simple Advanced — stacking sub-orders with Advanced Options price choice. Complex Advanced — like Complex Stacking with Advanced Options. Default Profit Percent: Sell +3%, Buy -1%, user can change.
+
+## Open design questions
+
+- Starting opening price method: the other factors beyond mean of 24-hour high/low.
+- User-settings documents (prototype image received 2026-12-30 and folded into Decision 4; default stacking/step-down values to be tuned in live use).
+- Which repos and existing materials to share with Raven; create the PortalX LITE repo.
+- Wallet choice: internal wallets vs WalletConnect/Varial.
+- Sharing scope with Raven (still unchosen; check before each new share).
+- Standing-watch proposal from Raven (unsettled).
+
