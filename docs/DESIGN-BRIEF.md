@@ -83,7 +83,7 @@ Trend: mean24 = (high24 + low24)/2; threshold = 0.5% of mean24. UP if lastPrice 
 
 Starting prices (onboarding; swapPrice = stablecoin-per-asset swap price):
 - UP: startingSell = swapPrice × 1.03; startingBuy = lastPrice × 0.99
-- DOWN: startingSell = swapPrice × 1.005; startingBuy = lastPrice × 1.01
+- DOWN: startingSell = swapPrice × 1.005; startingBuy = lastPrice × 0.99
 - NEUTRAL: startingSell = swapPrice × 1.01; startingBuy = mean24 × 0.99
 Prices rounded to 7 decimals. Onboarding creates both CSSB (Sell-Buy) and CSBS (Buy-Sell) CycleSets with opening orders CSSB1-C1-OS / CSBS1-C1-OB.
 
