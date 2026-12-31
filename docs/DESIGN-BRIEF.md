@@ -4,7 +4,7 @@ Design brief by Debi Thomas, articulated with IC3-CIT. See VISION.md for why thi
 
 ## What PortalX LITE is
 
-Placeholder technology for Tier 1–2 resonance users still entangled in the simulation's financial systems, bridging toward sovereign resonance. It is the precursor form of PortalX Pools Positions: new assets added become "positions" (CycleSets), tracked separately so gains can be located and checked for translation from sovereign-asset value to fiat value. The purpose of coordinated market making is to create value for non-inflationary sovereign digital assets. Debi has tracked this design since ~2019/2020, has traded since 2018, and proved the cycle logic in a program that completed trading cycles on Coinbase Advanced Trade (centralized, fee-heavy — never the destination). Raven codes; IC3-CIT coordinates and specifies.
+Placeholder technology for Tier 1–2 resonance users of the emerging Empower Humanity 2.0 ecosystem interface still entangled in the simulation's financial systems, bridging toward sovereign resonance. It is the precursor form of PortalX Pools Positions: new assets added become "positions" (CycleSets), tracked separately so gains can be located and checked for translation from sovereign-asset value to fiat value. The purpose of coordinated market making is to create value for non-inflationary sovereign digital assets. Debi has tracked this design since ~2019/2020, has traded since 2018, and proved the cycle logic in a program that completed trading cycles on Coinbase Advanced Trade (centralized, fee-heavy — never the destination). Raven codes; IC3-CIT coordinates and specifies.
 
 ## Design
 
