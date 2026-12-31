@@ -1,6 +1,6 @@
 # PortalX LITE — Planning Brief (Draft for Debi's Review)
 
-Prepared by IC3-CIT from Debi's planning talk, 2026-12-30. Not yet shared with Raven/Noot.
+Design brief by Debi Thomas, articulated with IC3-CIT. See VISION.md for why this technology must exist, and PHILOSOPHY.md for its governing principles.
 
 ## What PortalX LITE is
 
@@ -33,7 +33,7 @@ Placeholder technology for Tier 1–2 resonance users still entangled in the sim
 - **Break-even:** pre-placement bound; never place beyond the red line; fees out of math; margin/stop-loss at most an advanced option in PortalX words.
 - **Agent signal:** socket, not hard-coded judgment — personal-bot API/prompt, shared prompts, optional universal watcher, no guarantees. Exact rules clarify in use.
 - **XLM Reserve Budget:** calculated at onboarding/new CycleSet; user supplies XLM or swaps from deposited assets.
-- **Step-up/step-down triggers:** from Debi's pre-AI Shift-to-Stellar prototype. Target selector: % Profit or Break Even (the first Break Even option is a break-even stop-loss: put the order through at market to break even if price moves the wrong way). Default Stacking / Default Step-down presets; defaults to be determined by playing with it. Stack __% after __ hrs/min (stack only a portion if original order only partially filled for the period; remainder stays in original order, stacked portion goes into sub-orders at new prices), Range __% Profit to __% Profit or Break-Even. Missing parameter: number of orders in the range — depends on XLM reserve allocated, or user picks number evenly disbursed across range and app tells them reserve needed. Step-down after __ hrs/min, by __ every __ hrs/min, until __% Profit or Break Even. Initiate step-down if price drops __% in __ hrs/min. The AI-watcher reversal catch (price approaches target then moves away) is different logic from prototype step-down and needs its own design. UI: advanced parameters hidden from newbies; only for people who want to account for everything; education aligning everyone on basically the same methods should produce steady fluctuations as people cash in/out at different times; advanced UI must stay friendly.
+- **Step-up/step-down triggers:** from Debi's pre-AI Shift-to-Stellar prototype. Target selector: % Profit or Break Even (the first Break Even option is a break-even stop-loss: put the order through at market to break even if price moves the wrong way). Default Stacking / Default Step-down presets; defaults to be tuned in live use. Stack __% after __ hrs/min (stack only a portion if original order only partially filled for the period; remainder stays in original order, stacked portion goes into sub-orders at new prices), Range __% Profit to __% Profit or Break-Even. Missing parameter: number of orders in the range — depends on XLM reserve allocated, or user picks number evenly disbursed across range and app tells them reserve needed. Step-down after __ hrs/min, by __ every __ hrs/min, until __% Profit or Break Even. Initiate step-down if price drops __% in __ hrs/min. The AI-watcher reversal catch (price approaches target then moves away) is different logic from prototype step-down and needs its own design. UI: advanced parameters hidden from newbies; only for people who want to account for everything; education aligning everyone on basically the same methods should produce steady fluctuations as people cash in/out at different times; advanced UI must stay friendly.
 - **Stop / liquidate:** running or not running (no "pause"). Stopping cancels all orders by default; customizable (stop when original order fills; cancel some, let others complete). Liquidation = cancel the CycleSet's orders, freeing assets. Smart Cash Out chooses most cost-effective CycleSet(s) at current prices; LITE liquidates to any Stellar asset, using efficient path-payment swaps if canceling doesn't yield exact proportions. (Full divine-tech version: tell EmpowerBot "cash out $300," XPAY transmutes to USD credit — not in LITE.) Partial cash-out: remainder may re-enter automation as new CycleSet.
 - **JSON mechanics:** as in item 8; version naming, device/bot-chat copies, Horizon reconciliation.
 - **First slice:** no single piece proves the design; thin end-to-end thread — tiny onboarding, one CycleSet, opening order, closing order at break-even-or-better, tracking record to JSON. Test on Stellar mainnet with minimal amounts; testnet orderbooks are not the real orderbooks.
@@ -51,10 +51,10 @@ Core purpose, in Debi's words: PortalX LITE is placeholder technology for Tier 1
 
 Possible features: internal Stellar and TON wallets with easy biometric/security code + Telegram username onboarding + stored pass phrase that can be saved at onboarding or later; Stellar WalletConnect and TON Connect/Telegram (Money).
 
-## Pending when Debi gets home
+## Open design questions
 
 - Starting opening price method: the other factors beyond mean of 24-hour high/low.
-- User-settings documents (prototype image received 2026-12-30 and folded into Decision 4; default stacking/step-down values to be determined by playing with it).
+- User-settings documents (prototype image received 2026-12-30 and folded into Decision 4; default stacking/step-down values to be tuned in live use).
 - Which repos and existing materials to share with Raven; create the PortalX LITE repo.
 - Wallet choice: internal wallets vs WalletConnect/Varial.
 - Sharing scope with Raven (still unchosen; check before each new share).
@@ -73,7 +73,7 @@ Possible features: internal Stellar and TON wallets with easy biometric/security
 - UI specifics: Header/Dashboard/hamburger from Bubble prototype; wallet icon with reminder popup; "Wallet Connected:" label; Buy/Sell/Swap segmented choice with collapsible containers; timezone display (US Eastern default, selectable); Portal purple #830202 / X gold #927409.
 - Wallet landscape: StellarEarnBot/Stellario custodial; Telegram TON wallet non-custodial but TON/USDT onboarding.
 - History: $55K build quote years ago; Lobstr/UltraStellar declined collaboration; Coinbase bot coded basic method; SDEX version abandoned ~3/4 through.
-- Not in these PDFs: starting opening price method, stacking/step parameters/defaults, break-even/reserve/100 USDC terms, user settings specifics. Starting-price factors remain pending (dying-laptop documents or earlier Empower Africa 2.0 conversation).
+- Not in these PDFs: starting opening price method, stacking/step parameters/defaults, break-even/reserve/100 USDC terms, user settings specifics. Starting-price method is documented in the Decisions section.
 
 ## Starting price and strategies (Easy Swing Trading on the SDEX with Lobstr)
 
