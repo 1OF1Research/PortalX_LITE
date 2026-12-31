@@ -51,7 +51,7 @@ Core purpose, in Debi's words: PortalX LITE is placeholder technology for Tier 1
 
 Possible features: internal Stellar and TON wallets with easy biometric/security code + Telegram username onboarding + stored pass phrase that can be saved at onboarding or later; Stellar WalletConnect and TON Connect/Telegram (Money).
 
-## Design possibilities
+## Historical design possibilities
 
 ### Addenda from IC Mode conversation skim (PortalX LITE and In-Between Experience Optimization, 882 pp., skimmed 2026-12-30)
 
