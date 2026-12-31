@@ -12,7 +12,7 @@ This idea has existed for nearly a decade. What was missing was never the vision
 
 ## The journey
 
-PortalX began around 2019–2020 as a digital asset management app with a social community forum — a way for ordinary people to hold and grow sovereign assets together. Over years of trading, teaching swing trading on the SDEX, building prototypes, spreadsheets, forms logic, and wallet tests, one truth kept surfacing: value is created by coordinated positioning, patiently, at prices chosen in advance — not by chasing markets.
+PortalX began around 2019–2020 as a digital asset management app idea with a social community forum — a way for ordinary people to hold and grow sovereign assets together. Over years of trading, teaching swing trading on the SDEX, building prototypes, spreadsheets, forms logic, and wallet tests, one truth kept surfacing: value is created by coordinated positioning, patiently, at prices chosen in advance — not by chasing markets.
 
 PortalX LITE is the placeholder bridge: the logic PortalX will use to optimize sovereign asset value flow, made usable today for people still entangled in scarcity-based financial systems. It is built for the people in survival mode, by someone who is not. That distinction matters. Nothing here extracts. Assets stay in each person's own wallet. There are no pools. Sovereignty is never surrendered dressed up as convenience.
 
