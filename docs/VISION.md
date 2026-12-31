@@ -6,7 +6,7 @@ PortalX LITE is not one trading strategy among many. Its purpose, philosophy, an
 
 If nobody creates coordinated value-making — people positioning orders together in shared markets, profits measured in the asset itself, never closing below break-even — then the existing system always keeps the ability to create the illusion of scarcity. Assets without coordinated markets beneath them are just numbers waiting for someone else to price them.
 
-For over a decade, passionate developers have built things that did not end up empowering humanity as promised. This design comes from the opposite direction: real lived experience. Trading since 2018. Building cycle logic by hand, proving it on a centralized exchange, learning exactly where it breaks, and carrying the lessons to the Stellar DEX, where negligible fees finally let the method breathe.
+For over a decade, passionate developers have built things that did not end up empowering humanity as promised and expected. This design comes from the opposite direction: real lived experience. Trading since 2018. Building cycle logic by hand, proving it on a centralized exchange, learning exactly where it breaks, and carrying the lessons to the Stellar DEX, where negligible fees finally let the method breathe.
 
 This idea has existed for nearly a decade. What was missing was never the vision — it was the skills, tools, and resources to make it tangible, and nobody else ever thought to develop it. Now the tools exist. This is the moment it emerges.
 
