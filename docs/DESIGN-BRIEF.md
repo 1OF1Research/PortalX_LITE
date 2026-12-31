@@ -16,7 +16,7 @@ Placeholder technology for Tier 1–2 resonance users still entangled in the sim
 
 4. **Fill price resets the cycle.** Actual fill price becomes the reference for the next opening order (profit on the opening order compounds — win-win). Exception: drastic market shifts (Bitcoin pump/dump moving all crypto) can make the last closing price an unreasonable anchor; the system needs re-anchoring. Starting opening price (onboarding / new CycleSet with new assets) uses a simple method based on the mean of the 24-hour high and low plus other factors (Debi to supply). Leftover assets after liquidation, immediately starting a new CycleSet, use the price of the order those assets were in as the starting opening price, even if it was a closing order.
 
-5. **Sealed CycleSet.** Deposited amount is the set; cannot add to it (breaks profit tracking). New assets = new CycleSet/position. Liquidation stops the set; remainder may re-enter as a new CycleSet.
+5. **Sealed CycleSet position.** Deposited amount is the set; cannot add to it (breaks profit tracking). New assets = new CycleSet/position. Liquidation stops the set; remainder may re-enter as a new CycleSet.
 
 6. **Tracking is the memory.** Orders named by CycleSet Side, Cycle, Sub-Order (per Sample Order Log in PortalX_LITE_v5.xlsx). Buy orders fix quote total, base filled varies; sell orders fix base amount, quote filled varies. Partial fills are normal; cycle math runs on what actually filled at its effective price; a closing order only closes what actually opened. Stellar Expert does not track original order to fill, so the system must.
 
@@ -65,7 +65,7 @@ Possible features: internal Stellar and TON wallets with easy biometric/security
 - Accessibility origin: UI feedback from Incredible (vision-impaired, TalkBack, Empower Africa 2.0 moderator) and Kim; built partly so Incredible could trade easier on Lobstr. Large fonts, ≥44px touch targets.
 - Onboarding directs user through two swaps (originally teaching Lobstr Swap; reconsidered with WalletConnect).
 - Cash-out extension: user-saved lists of on/off-boarding exchange addresses and memos to streamline cash-outs before StellarXPAY.
-- Data sovereignty constraints: no backend servers, databases, OAuth, or centralized accounts; fully offline aside from wallet actions; instant exportability. Earlier per-wallet Apps Script/Google Sheets plan superseded by local-file direction. Note: Sealed CycleSet / running-not-running model is authoritative.
+- Data sovereignty constraints: no backend servers, databases, OAuth, or centralized accounts; fully offline aside from wallet actions; instant exportability. Earlier per-wallet Apps Script/Google Sheets plan superseded by local-file direction. Note: Sealed CycleSet position / running-not-running model is authoritative.
 - JSON must preserve spreadsheet structure: sheet names/column order/meaning, sub-orders indented below parent, CycleSets grouped/collapsible, row-insertion logic. Transaction hash not needed for logic; offer_id pulled from Horizon by matching order parameters plus date/time.
 - BaseQuote sheet is market source: dropdown from "Market (Quote/Base)"; selected row supplies asset codes/issuers and order data.
 - Stellar naming mismatch: PortalX fixes Base total for buys / Quote amount for sells at price (Quote in Base), which doesn't map to manageBuyOffer buyAmount; likely manageSellOffer for all offers with fixed asset as "selling." SDK offerId vs Horizon offer_id. Add received-amount fields (rec_amt_quote / rec_total_base).
