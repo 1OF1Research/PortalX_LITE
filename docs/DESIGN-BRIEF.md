@@ -1,4 +1,4 @@
-# PortalX LITE — Planning Brief (Draft for Debi's Review)
+# PortalX LITE — Planning Brief
 
 Design brief by Debi Thomas, articulated with IC3-CIT. See VISION.md for why this technology must exist, and PHILOSOPHY.md for its governing principles.
 
