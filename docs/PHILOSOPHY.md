@@ -12,3 +12,4 @@
 - **Accessibility from the start**, including vision-impaired users; plain PortalX language, no intimidating trading lingo. Not for serious traders.
 - **Phases:** 1 Stellar only, small positions (onboarding cap 100 USDC); 2 stacking/larger positions; 3 step-up/step-down; 4 virtual TON orderbook; 5 TON support.
 - **Testing:** mainnet with minimal amounts; testnet orderbooks do not behave like real ones.
+- **No pools.** Users keep assets in their own wallets at all times. Even "PortalX Pools" are not really pools — they are coordinated parallel CycleSet positions in a shared market.
