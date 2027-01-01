@@ -95,7 +95,7 @@ pub struct Plan {
 /// day is trending up; more than half a percent below, down; else neutral.
 /// Starting prices then follow the trend:
 /// - up:      sell at the swap price +3%, buy at the last price -1%
-/// - down:    sell at the swap price +0.5%, buy at the last price +1%
+/// - down:    sell at the swap price +0.5%, buy at the last price -1%
 /// - neutral: sell at the swap price +1%, buy at the middle -1%
 /// `swap_price` is the price a straight swap would give right now.
 pub fn plan(
@@ -124,7 +124,7 @@ pub fn plan(
     let pct = |v: i128, num: i128| v + v * num / 10000; // num in basis points of percent*100
     let (sell, buy) = match trend {
         Trend::Up => (pct(swap_price, 300), pct(last, -100)),
-        Trend::Down => (pct(swap_price, 50), pct(last, 100)),
+        Trend::Down => (pct(swap_price, 50), pct(last, -100)),
         Trend::Neutral => (pct(swap_price, 100), pct(mean, -100)),
     };
     Ok(Plan {
@@ -270,6 +270,17 @@ mod tests {
         let p = plan(110 * SCALE, 90 * SCALE, 106 * SCALE, 100 * SCALE, 1).unwrap();
         assert_eq!(p.trend, Trend::Up);
         assert_eq!(p.starting_sell, 103 * SCALE);
+    }
+
+    #[test]
+    fn plan_down_day() {
+        // high 110, low 90, middle 100, last 94 -> down
+        // sell is the swap price +0.5%: 94 * 1.005 = 94.47
+        // buy is the last price -1%: 94 * 0.99 = 93.06
+        let p = plan(110 * SCALE, 90 * SCALE, 94 * SCALE, 94 * SCALE, 1).unwrap();
+        assert_eq!(p.trend, Trend::Down);
+        assert_eq!(p.starting_sell, 9447 * SCALE / 100);
+        assert_eq!(p.starting_buy, 9306 * SCALE / 100);
     }
 
     #[test]

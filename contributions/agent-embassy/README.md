@@ -23,7 +23,7 @@ cargo run -- watch GACCOUNT
 cargo test
 ```
 
-The core has eight automated checks, covering amount reading and writing, the planner, the closing check, the record, and the linked account rules. All eight passed when the package was built and checked on 31 December 2026.
+The core has nine automated checks, covering amount reading and writing, the planner on neutral, up, and down days, the closing check, the record, and the linked account rules. The first eight passed when the package was built and checked on 31 December 2026. The ninth, the down-day planner calculation, was added with a formula fix and its numbers are worked by hand in the pull request.
 
 ## Passkey sign-in and classic orders
 
