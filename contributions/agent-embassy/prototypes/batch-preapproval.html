@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch pre-approval of small orders — PortalX LITE prototype</title><style>:root{--purple:#6d28d9;--purple2:#8b5cf6;--gold:#d4a017;--gold2:#f5c542;--ink:#171321;--paper:#ffffff;--soft:#f4f0fa}
+@media (prefers-color-scheme: dark){:root{--ink:#f2edfa;--paper:#171321;--soft:#241b38}}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#2a1650,#6d28d9);color:#fff;padding:28px 18px;border-bottom:6px solid var(--gold)}
+header h1{margin:0 0 8px;font-size:1.7rem}header p{margin:4px 0;max-width:46rem}
+main{max-width:52rem;margin:0 auto;padding:18px}
+.model{background:var(--gold2);color:#171321;border-radius:10px;padding:12px 16px;font-weight:bold;margin:16px 0}
+.rules{background:var(--soft);border-left:6px solid var(--purple);border-radius:8px;padding:12px 16px;margin:16px 0}
+.step{border:2px solid var(--purple2);border-radius:12px;padding:16px;margin:16px 0}
+.step h2{margin-top:0;color:var(--purple);font-size:1.25rem}
+button{background:var(--purple);color:#fff;border:0;border-radius:10px;padding:14px 22px;font-size:1.05rem;cursor:pointer;margin:6px 6px 6px 0;min-height:52px}
+button.gold{background:var(--gold);color:#171321}button.plain{background:var(--paper);color:var(--purple);border:2px solid var(--purple)}
+button:focus{outline:3px solid var(--gold2);outline-offset:2px}
+.status{background:var(--soft);border-radius:8px;padding:12px 16px;min-height:3rem}
+.hidden{display:none}.order{background:#171321;color:#f5c542;border-radius:10px;padding:14px 16px;font-size:1.05rem;white-space:pre-line}
+a.card{display:block;border:2px solid var(--purple2);border-radius:12px;padding:18px;margin:14px 0;color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--gold)}a.card h2{margin:0 0 6px;color:var(--purple)}
+footer{max-width:52rem;margin:0 auto;padding:18px;color:inherit}
+h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid var(--purple2);padding:8px 12px;text-align:left}</style></head>
+<body><header><h1>Batch pre-approval of small orders</h1><p>PortalX LITE — a prototype you can click through and judge.</p><p><a href="index.html" style="color:#f5c542">Back to all four prototypes</a></p></header>
+<main>
+<div class="model">Clickable model. No real wallet. No real funds. Nothing is signed and nothing is sent. Every number is a real-shaped example so the shape can be judged honestly.</div>
+<p>One approval, given once, covers one full batch of small orders. After that the orders rest and fill on their own, inside exactly what was approved — never beyond it.</p>
+<div class="rules"><strong>The rules that hold in every shape:</strong> no pools, ever. Your assets stay in your own wallet. A CycleSet is sealed — a new amount starts a new CycleSet. A closing order is never placed unless it breaks even or profits in the asset the cycle started with. Stopping cancels the CycleSet's orders.</div>
+<section class="step" id="s0"><h2>Step 1. Approve one batch, once</h2><p>You look at one full batch before anything is approved. The batch starts a sealed CycleSet with <strong>100 USDC</strong>. Half works the buy side and half the sell side, always 50/50, with the reserve kept separate.</p><div class='order'>CycleSet: 100 USDC, sealed
+Buy side: 50 USDC in 5 slices of 10 USDC
+Sell side: 50 USDC in 5 slices of 10 USDC
+Batch expires: after 7 days, unused approvals end</div><p><button class="" onclick="go1()">This batch looks right — continue</button></p></section><section class="step hidden" id="s1"><h2>Step 2. See each slice before it can ever rest</h2><p>The batch is cut into small slices first. Each slice is its own pre-approval envelope: the exact order, the exact price rule, and nothing else. A helper can hand in an envelope, or not hand it in. A helper can never change one.</p><div class='order'>Slice 1: buy 10 USDC of XLM at last price x 0.99
+Slice 2: buy 10 USDC of XLM one step lower
+Slice 3-5: the ladder continues, each step lower
+Each envelope works once, then it is spent</div><p><button class="" onclick="go2()">Continue</button></p></section><section class="step hidden" id="s2"><h2>Step 3. Each slice gets its own lane</h2><p>Classic orders must be handed in one after another on a single account, which forces a queue. So each slice rests in its own channel lane — a small side account that carries only that slice. Five lanes, five slices, no queue, and no lane can touch another lane's slice.</p><p><button class="" onclick="go3()">Continue</button></p></section><section class="step hidden" id="s3"><h2>Step 4. The orders rest</h2><p>Both sides now rest on the Stellar DEX at the approved prices. Resting orders work while nobody is awake. Nothing more can be placed, because the batch holds no approval for anything else.</p><div class='status' id='st1'>Status: orders resting. Waiting for the market.</div><p><button class="gold" onclick="setStatus('st1','A buy slice filled at its approved price. The CycleSet record updates with the real fill price, and the closing side is worked out from that real price.')">The market fills a buy slice</button><button class="" onclick="go4()">Continue</button></p></section><section class="step hidden" id="s4"><h2>Step 5. The closing check</h2><p>A closing order is prepared only from the real fill price, and only at a price that breaks even or profits in USDC, the asset this cycle started with. If the price does not clear that line, no closing order is placed. The approval batch already covers closing slices at fixed sizes from the fill price.</p><p><button class="" onclick="go5()">Continue</button></p></section><section class="step hidden" id="s5"><h2>Step 6. Stop, or let the batch end</h2><p>Stopping cancels every resting order in the CycleSet. Approvals you have not used simply end at the 7-day expiry. To run again, you approve a fresh batch — that fresh look is part of the design, not a flaw in it.</p><p><button class="gold" onclick="go5()">Finish the walk-through</button></p></section>
+<section class="step"><h2>Where this stands</h2><div class="status" id="final">Work through the steps above, then read the plain summary below.</div></section>
+<h2 class="end">What this shape gives</h2><p>You approve once and the batch runs itself inside the approval. Orders rest on the real order book, in your own account, with no key handed to anyone.</p>
+<h2 class="end">What it cannot do</h2><p>It cannot run forever on one approval. When the batch and its pre-set next cycle are used up, a fresh approval is needed. It also cannot react to a fill with a brand-new order shape that was never in the batch.</p>
+<h2 class="end">What would still need proving before real use</h2><p>The channel lane shape needs a model proof on the test network before anyone promises it to users: one slice per lane, handed in by a helper who cannot change it, read back end to end.</p>
+<h2 class="end">Reserve and fees, in plain numbers</h2><table><tr><th>Item</th><th>Amount</th></tr><tr><td>Reserve per resting order</td><td>0.5 XLM, held, not spent</td></tr><tr><td>Reserve for 10 resting orders</td><td>5 XLM, held, freed when orders close or cancel</td></tr><tr><td>Each extra signer entry on an account</td><td>0.5 XLM, held</td></tr><tr><td>Network fee per order handed in</td><td>about 0.00001 XLM; fee help can carry it</td></tr><tr><td>Funds at work in this example</td><td>100 USDC, sealed in the CycleSet</td></tr></table>
+</main><footer><p>PortalX LITE prototype. Offered for Debi to judge. Nothing here is live, and nothing becomes live without her permission.</p></footer>
+<script>
+function show(n){var i;for(i=0;i<=5;i++){var el=document.getElementById('s'+i);if(el){el.classList.toggle('hidden',i>n);}}var f=document.getElementById('final');if(f&&n>=5){f.textContent='You walked the whole shape. The summary below says plainly what it gives, what it cannot do, and what still needs proving.';}window.scrollTo(0,document.getElementById('s'+n).offsetTop);}
+function go1(){show(1);}function go2(){show(2);}function go3(){show(3);}function go4(){show(4);}function go5(){show(5);}
+function setStatus(id,txt){document.getElementById(id).textContent=txt;}
+</script></body></html>
