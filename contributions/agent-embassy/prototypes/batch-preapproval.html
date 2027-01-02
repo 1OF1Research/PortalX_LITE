@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Batch pre-approval: whole orders and a compounding chain — PortalX LITE prototype</title><style>:root{--purple:#6d28d9;--purple2:#8b5cf6;--gold:#d4a017;--gold2:#f5c542;--ink:#171321;--paper:#ffffff;--soft:#f4f0fa}
 @media (prefers-color-scheme: dark){:root{--ink:#f2edfa;--paper:#171321;--soft:#241b38}}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55}
@@ -20,7 +20,15 @@ label{display:block;margin:10px 0 2px;font-weight:bold}
 a.card{display:block;border:2px solid var(--purple2);border-radius:12px;padding:18px;margin:14px 0;color:var(--ink);text-decoration:none}
 a.card:hover{border-color:var(--gold)}a.card h2{margin:0 0 6px;color:var(--purple)}
 footer{max-width:52rem;margin:0 auto;padding:18px;color:inherit}
-h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid var(--purple2);padding:8px 12px;text-align:left}</style></head>
+h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid var(--purple2);padding:8px 12px;text-align:left}</style><style>
+/* Telegram mini app theme: only applies inside Telegram, where the script below
+   adds the tg-app class. Opened as a local file, the page keeps its own look. */
+body.tg-app{background:var(--tg-theme-bg-color,#111);color:var(--tg-theme-text-color,#f5f0ff)}
+body.tg-app a{color:var(--tg-theme-link-color,#c9a7ff)}
+body.tg-app button{background:var(--tg-theme-button-color,#5b2ea6);color:var(--tg-theme-button-text-color,#fff)}
+body.tg-app{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
 <body><header><h1>Batch pre-approval: whole orders and a compounding chain</h1><p>PortalX LITE — a prototype you can click through and judge.</p><p><a href="index.html" style="color:#f5c542">Back to all four prototypes</a></p></header>
 <main>
 <div class="model">Clickable model. No real wallet. No real funds. Nothing is signed and nothing is sent. Every number is a real-shaped example so the shape can be judged honestly.</div>
@@ -164,4 +172,46 @@ function modeSet(){
  recalc();
 }
 modeSet();recalc();stackCalc();
-</script></body></html>
+</script><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Telegram mini app wiring, fully guarded. Inside Telegram this readies the
+   mini app, expands it, follows Telegram theme colours, and mirrors the
+   walk-through step onto Telegram's own main and back buttons. Opened as a
+   local file on a laptop, none of this runs and the page works whole with
+   its on-page buttons. No data is sent anywhere. */
+(function(){
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if(!tg || !tg.initData && !tg.platform) { /* still allow platform check below */ }
+  if(!tg) return;
+  try{
+    tg.ready(); tg.expand();
+    document.body.classList.add('tg-app');
+    var isHub = /index\.html$/.test(location.pathname) || location.pathname.endsWith('/');
+    if(tg.BackButton){
+      if(isHub){ tg.BackButton.hide(); }
+      else { tg.BackButton.show(); tg.BackButton.onClick(function(){ location.href='index.html'; }); }
+    }
+    function visibleStepButton(){
+      var btns=document.querySelectorAll('main button, body > button');
+      for(var i=0;i<btns.length;i++){
+        var b=btns[i], r=b.getBoundingClientRect();
+        if(r.width>0 && r.height>0 && getComputedStyle(b).visibility!=='hidden') return b;
+      }
+      return null;
+    }
+    function syncMain(){
+      if(!tg.MainButton) return;
+      var b=isHub?null:visibleStepButton();
+      if(!b){ tg.MainButton.hide(); return; }
+      tg.MainButton.setText(b.textContent.trim().slice(0,64));
+      tg.MainButton.show();
+      tg.MainButton.offClick(syncMain._handler||function(){});
+      syncMain._handler=function(){ b.click(); setTimeout(syncMain,50); };
+      tg.MainButton.onClick(syncMain._handler);
+    }
+    document.addEventListener('click',function(){ setTimeout(syncMain,50); });
+    syncMain();
+  }catch(e){ /* local-file fallback: on-page buttons carry everything */ }
+})();
+</script>
+</body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Four shapes to judge — PortalX LITE prototypes</title><style>:root{--purple:#6d28d9;--purple2:#8b5cf6;--gold:#d4a017;--gold2:#f5c542;--ink:#171321;--paper:#ffffff;--soft:#f4f0fa}
 @media (prefers-color-scheme: dark){:root{--ink:#f2edfa;--paper:#171321;--soft:#241b38}}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.55}
@@ -18,7 +18,15 @@ button:focus{outline:3px solid var(--gold2);outline-offset:2px}
 a.card{display:block;border:2px solid var(--purple2);border-radius:12px;padding:18px;margin:14px 0;color:var(--ink);text-decoration:none}
 a.card:hover{border-color:var(--gold)}a.card h2{margin:0 0 6px;color:var(--purple)}
 footer{max-width:52rem;margin:0 auto;padding:18px;color:inherit}
-h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid var(--purple2);padding:8px 12px;text-align:left}</style></head>
+h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid var(--purple2);padding:8px 12px;text-align:left}</style><style>
+/* Telegram mini app theme: only applies inside Telegram, where the script below
+   adds the tg-app class. Opened as a local file, the page keeps its own look. */
+body.tg-app{background:var(--tg-theme-bg-color,#111);color:var(--tg-theme-text-color,#f5f0ff)}
+body.tg-app a{color:var(--tg-theme-link-color,#c9a7ff)}
+body.tg-app button{background:var(--tg-theme-button-color,#5b2ea6);color:var(--tg-theme-button-text-color,#fff)}
+body.tg-app{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
 <body><header><h1>Four shapes to judge</h1><p>PortalX LITE — server-less, fully sovereign options, as clickable prototypes.</p></header>
 <main>
 <div class="model">Clickable models. No real wallet. No real funds. Nothing is signed and nothing is sent. Open each one, click through it, and judge the shape itself.</div>
@@ -26,4 +34,46 @@ h2.end{color:var(--purple)}table{border-collapse:collapse}td,th{border:1px solid
 <a class="card" href="batch-preapproval.html"><h2>Batch pre-approval: whole orders and a compounding chain</h2><p>Approve one compounding chain of whole orders, for a time frame you choose, in one sitting. The favored shape is signed forms waiting on your own laptop, holding no reserve while they wait. Orders can be edited by price without canceling the CycleSet, partial fills keep their remaining amount, and the watcher alerts on a major shift.</p></a><a class="card" href="guard-co-signer.html"><h2>Device plus guard co-signer</h2><p>Your device prepares each order and a guard co-signs only after checking it against your agreed rules. Neither key alone can place an order or move funds.</p></a><a class="card" href="varial-one-tap.html"><h2>Varial one-tap approval</h2><p>The watcher notices a market move, your app prepares the exact order, and Varial asks you for one tap. Nothing happens without your tap.</p></a><a class="card" href="passkey-linked-classic.html"><h2>Passkey linked classic account</h2><p>Start with a passkey and no seed phrase. A classic trading account linked underneath places the classic orders and can only send what remains back to your smart account.</p></a>
 <p>Full setup instructions, in plain sentences, are in SETUP.md beside these pages: which wallets take part, where every key lives, how the Telegram bot and mini app are hosted, and what the guard and watcher each do.</p>
 </main><footer><p>PortalX LITE prototypes. Offered for Debi to judge. Nothing here is live, and nothing becomes live without her permission.</p></footer>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* Telegram mini app wiring, fully guarded. Inside Telegram this readies the
+   mini app, expands it, follows Telegram theme colours, and mirrors the
+   walk-through step onto Telegram's own main and back buttons. Opened as a
+   local file on a laptop, none of this runs and the page works whole with
+   its on-page buttons. No data is sent anywhere. */
+(function(){
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if(!tg || !tg.initData && !tg.platform) { /* still allow platform check below */ }
+  if(!tg) return;
+  try{
+    tg.ready(); tg.expand();
+    document.body.classList.add('tg-app');
+    var isHub = /index\.html$/.test(location.pathname) || location.pathname.endsWith('/');
+    if(tg.BackButton){
+      if(isHub){ tg.BackButton.hide(); }
+      else { tg.BackButton.show(); tg.BackButton.onClick(function(){ location.href='index.html'; }); }
+    }
+    function visibleStepButton(){
+      var btns=document.querySelectorAll('main button, body > button');
+      for(var i=0;i<btns.length;i++){
+        var b=btns[i], r=b.getBoundingClientRect();
+        if(r.width>0 && r.height>0 && getComputedStyle(b).visibility!=='hidden') return b;
+      }
+      return null;
+    }
+    function syncMain(){
+      if(!tg.MainButton) return;
+      var b=isHub?null:visibleStepButton();
+      if(!b){ tg.MainButton.hide(); return; }
+      tg.MainButton.setText(b.textContent.trim().slice(0,64));
+      tg.MainButton.show();
+      tg.MainButton.offClick(syncMain._handler||function(){});
+      syncMain._handler=function(){ b.click(); setTimeout(syncMain,50); };
+      tg.MainButton.onClick(syncMain._handler);
+    }
+    document.addEventListener('click',function(){ setTimeout(syncMain,50); });
+    syncMain();
+  }catch(e){ /* local-file fallback: on-page buttons carry everything */ }
+})();
+</script>
 </body></html>

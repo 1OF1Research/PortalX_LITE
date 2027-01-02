@@ -91,3 +91,13 @@ The guard and the watcher are open programs. Anyone can run a copy, and copies c
 **Varial one-tap approval — waiting on a phone model test.** On paper, the Stellar Wallets Kit pinned at version 2.9.0 plus the WalletConnect doorway should let a Varial mobile wallet approve an order with one tap. That is not proven until the model test runs on Debi's own phone: a test page pinned at 2.9.0, the public network selected, opened inside Telegram, in the phone browser, and on desktop. The older Freighter name showing as not available in another app points to an older Wallets Kit version in that app, which the pin is meant to leave behind.
 
 Nothing in any shape is irreversible, and no live order is placed in any shape without Debi's permission first.
+
+## Opening the same pages inside Telegram
+
+These prototype pages are made to open two ways, and both ways work whole.
+
+On a laptop, open the files directly, exactly as described above. Nothing about that changes. The pages keep their purple and gold look, the on-page buttons carry every step, and no network is needed.
+
+Inside Telegram, once the finished pages sit in the hosting home under @portalxlite_bot, the same pages open in the bot's chat as a mini app: a person taps the bot's menu or app button and the hub page opens inside Telegram, on the phone, without leaving the chat. In that setting each page follows Telegram's own theme colours, fits the phone screen including its safe edges, and the walk-through step also appears on Telegram's own main button at the bottom, with Telegram's back button returning to the hub. The on-page buttons stay present and working either way.
+
+The mini app shape changes presentation only. The pages still hold no keys, touch no wallet, and send nothing. Signing, when a later real build reaches it, happens in the person's own wallet, never inside these pages.
